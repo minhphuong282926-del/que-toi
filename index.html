@@ -2,7 +2,9 @@
 <html lang="vi"><head><meta charset="utf-8">
 <title>Quê Tôi</title>
 <meta name="claude:search" content="Quê Tôi: a cozy 3D game in Vietnamese set in a Mekong Delta river village where the tide rises and falls every day. Farm, fish, cook, fight crabs with a frying pan and paddle to a floating market; rent a small stall, buy it piece by piece, later run a hotpot and grill restaurant for the neighbours. Farm animals, four seasons, first and third person views. Works on phone in landscape and on computer.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quê Tôi"><meta name="theme-color" content="#0c1733">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lalezar&family=Patrick+Hand&display=swap">
 <style>
 :root{color-scheme:dark;--song:#0e3f49;--sau:#092a32;--kem:#fff3d6;--den:#ffc531;--ot:#d8412f;--la:#7cbf4b;--nuoc:#2fa39b}
@@ -13,7 +15,7 @@ h1,h2{font-family:Lalezar,"Baloo 2",sans-serif;font-weight:400;line-height:1.1;m
 button{font:700 16px/1.2 "Baloo 2",system-ui,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:8px;padding:8px 16px;background:var(--nuoc);color:#04211f}
 button:focus-visible{outline:3px solid var(--den);outline-offset:2px}
 button.do{background:var(--den);color:#3a2300}button.lo{background:#ffffff1c;color:var(--kem)}button:disabled{opacity:.4;cursor:default}
-#hud{position:fixed;inset:0;pointer-events:none}#hud.an{visibility:hidden}
+#hud{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none}#hud.an{visibility:hidden}
 #trai{position:absolute;left:20px;top:18px;display:grid;grid-template-columns:86px 1fr;gap:4px 14px;align-items:center;max-width:min(400px,60vw)}
 #mat{--hp:100%;--hoi:0%;position:relative;width:86px;height:86px;border-radius:50%;padding:7px;background:conic-gradient(var(--ot) var(--hp),#2a1410cc 0);box-shadow:0 3px 12px #0006}
 #mat::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#8fe0e6 var(--hoi),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 92%,#000 93%);mask:radial-gradient(closest-side,transparent 92%,#000 93%)}
@@ -24,7 +26,7 @@ button.do{background:var(--den);color:#3a2300}button.lo{background:#ffffff1c;col
 #thuoc i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#a8e0d2,#2f8d84 18%,#1d5f5d)}#thuoc b{position:absolute;right:0;width:7px;height:2px;background:#f1d79a}
 #phai{position:absolute;right:20px;top:16px;text-align:right;text-shadow:0 1px 5px #000a;font-weight:700}#phai strong{font:400 32px/1 Lalezar,sans-serif;color:var(--den);display:block}
 #phai div button{pointer-events:auto;margin:8px 0 0 6px;background:#0a262ca8;color:var(--kem);padding:6px 14px;border-radius:22px}
-#nhac{position:absolute;left:0;top:0;font-weight:700;text-align:center;text-shadow:0 1px 4px #000,0 0 3px #000;white-space:nowrap;will-change:transform}#nhac kbd{font:800 15px "Baloo 2";display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff3d6;color:#3a2300;margin-right:7px;text-shadow:none}
+#nhac{position:fixed;left:0;top:0;font-weight:700;text-align:center;text-shadow:0 1px 4px #000,0 0 3px #000;white-space:nowrap;will-change:transform}#nhac kbd{font:800 15px "Baloo 2";display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff3d6;color:#3a2300;margin-right:7px;text-shadow:none}
 /* cây bẹo: sào tre treo đồ, không khung */
 #met{--o:50px;position:absolute;right:20px;bottom:18px;width:clamp(400px,37vw,500px);height:128px}
 #met::before{content:"";position:absolute;left:-12px;right:-26px;top:14px;height:13px;border-radius:7px;background:var(--tre) center/520px 100%;box-shadow:0 4px 7px #0007,inset 0 -2px 3px #0005;transform:rotate(-1.4deg)}
@@ -50,7 +52,7 @@ button.do{background:var(--den);color:#3a2300}button.lo{background:#ffffff1c;col
 #keo.cang .rong{border-color:#e0523a}#keo.cang .rong::after{background:#ff4a2c}#keo.dung .rong{box-shadow:0 0 16px #8fe8c8}
 #keo b{position:absolute;bottom:-3px;font-size:40px;line-height:1;opacity:.16;font-weight:400}#keo b:first-of-type{left:-44px}#keo b:last-of-type{right:-44px}#keo[data-d="1"] b:first-of-type,#keo[data-d="-1"] b:last-of-type,#keo[data-d="0"] b{opacity:1;color:var(--den)}
 .th{height:14px;border-radius:7px;background:#ffffff22;overflow:hidden;margin:4px 0}.th i{display:block;height:100%;background:var(--la)}
-#nen{z-index:5;position:fixed;inset:0;background:#04161bb0;display:grid;place-items:center;padding:12px}
+#nen{z-index:5;position:fixed;inset:0;background:#04161bb0;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 #bang{background:var(--song);width:min(860px,100%);max-height:calc(100dvh - 24px);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
 #bang header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--sau);flex-wrap:wrap}#bang header h2{font-size:32px;color:var(--den);flex:1}
 #bang main{overflow:auto;padding:16px;touch-action:pan-y;overscroll-behavior:contain}
@@ -146,15 +148,29 @@ body.xay #gonL{visibility:hidden}
 @media(max-width:700px),(max-height:480px){#bdN{left:auto;right:128px;bottom:auto;top:8px;width:104px;height:64px;border-width:3px}}
 @media(max-width:1000px) and (min-height:481px){#bdN{width:150px;height:104px;bottom:150px}}
 #micMo{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#a8322a;color:#fff6e0;border:0;border-radius:4px;padding:9px 14px;min-height:40px;font:700 14px 'Baloo 2',sans-serif;box-shadow:0 2px 0 #5c1712;pointer-events:auto;z-index:6}#micMo[hidden]{display:none}@media(max-height:480px){body.xay #micMo{top:58px}}
+#bang:has(.bdM){width:min(1180px,96vw);max-width:none;height:min(94vh,900px)}
+.bdM{display:flex!important;flex-direction:column;min-height:0;flex:1;padding-bottom:10px}
+#bdL{flex:1;min-height:0;width:100%;display:block;border:3px solid #7a5232;border-radius:4px;cursor:grab;background:#9cc0c6}
+.bdC{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.bdC span{font-size:14px}.bdC button{min-width:44px}
+.xeL{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.xeL button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 9px}.xeL canvas{width:100%;height:auto;aspect-ratio:22/13}.xeL span,.veL span{font-size:13.5px;opacity:.85}
+.veL{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}.veL button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+.xeL .mo,.veL .mo{opacity:.55}
+#tocdo{display:none;position:absolute;right:30px;bottom:26px;color:#fff3d6;font:800 46px/1 "Baloo 2","Be Vietnam Pro",sans-serif;text-shadow:0 2px 6px #000a;text-align:right}#tocdo small{display:block;font-size:14px;font-weight:600;margin-top:2px}
+body.lai #tocdo{display:block}body.lai #met,body.lai #ten{display:none!important}
+.luoi>p{grid-column:1/-1;margin:4px 0}
+body.lai #bLan{display:none}body.lai.tay #tocdo,#cham~#tocdo{right:30px}
+@media(pointer:coarse),(max-height:480px){body.lai #tocdo{right:auto;left:50%;transform:translateX(-50%);bottom:12px;text-align:center;font-size:34px}body.lai #tocdo small{font-size:13px}}
+@media(max-height:480px){#toast{top:66px;width:min(430px,56vw);gap:3px}#toast p,#toast p.to{font-size:16px;line-height:1.2;padding:5px 12px}body.xay #bdN{visibility:hidden}#gon.mo~*,#phai:has(#gon.mo)~#cham #bDung{visibility:hidden}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="an">
  <button id="micMo" hidden>Mic đang mở, bấm để tắt</button>
+ <div id="tocdo" aria-hidden="true"><span>0</span><small>km/giờ</small></div>
  <canvas id="bdN" role="button" aria-label="Mở bản đồ"></canvas>
  <div id="nhac" hidden></div>
  <div id="trai"><div id="mat"><img alt="Sức khỏe"></div><div><div id="gio"><strong></strong><span></span></div><span id="buff"></span></div><div id="viec"></div></div>
  <div id="thuoc"><i></i><b style="top:20%"></b><b style="top:40%"></b><b style="top:60%"></b><b style="top:80%"></b></div>
- <div id="phai"><strong id="tien"></strong><span id="tieng"></span><div id="gon"><button id="bGon" aria-label="Mở thêm nút" aria-expanded="false" aria-controls="gonL"><i></i><i></i><i></i></button><div id="gonL"><button id="bBan"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.8 20c0-4.4 2.9-7 6.7-7s6.7 2.6 6.7 7z"/><circle cx="17" cy="9.2" r="2.8"/><path d="M16.6 13.6c3.3-.3 5.7 2 5.7 5.9h-5.1c0-2.4-.7-4.300-2-5.500z"/></svg><span>Bạn bè</span></button><button id="bGoc"><svg viewBox="0 0 24 24"><path d="M1.500 12C4 7.300 7.700 5 12 5s8 2.300 10.500 7C20 16.700 16.300 19 12 19S4 16.700 1.500 12zm10.500 4.300a4.300 4.300 0 1 0 0-8.600 4.300 4.300 0 0 0 0 8.600z" fill-rule="evenodd"/><circle cx="12" cy="12" r="2.200"/></svg><span>Góc nhìn</span></button><button id="bMic" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="8.6" y="2.500" width="6.800" height="12" rx="3.400"/><path d="M5.200 11.500a6.800 6.800 0 0 0 13.600 0M12 18.300V22M8.500 22h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Mở mic</span></button><button id="bAm"><svg viewBox="0 0 24 24"><path d="M2.500 9v6h4.200l5.300 4.500v-15L6.700 9z"/><path d="M15 8.500c2 2 2 5 0 7M17.800 5.700c3.600 3.600 3.600 9 0 12.600" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>Tắt tiếng</span></button></div></div></div>
+ <div id="phai"><strong id="tien"></strong><span id="tieng"></span><div id="gon"><button id="bGon" aria-label="Mở thêm nút" aria-expanded="false" aria-controls="gonL"><i></i><i></i><i></i></button><div id="gonL"><button id="bBan"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.8 20c0-4.4 2.9-7 6.7-7s6.7 2.6 6.7 7z"/><circle cx="17" cy="9.2" r="2.8"/><path d="M16.6 13.6c3.3-.3 5.7 2 5.7 5.9h-5.1c0-2.4-.7-4.300-2-5.500z"/></svg><span>Bạn bè</span></button><button id="bGoc"><svg viewBox="0 0 24 24"><path d="M1.500 12C4 7.300 7.700 5 12 5s8 2.300 10.500 7C20 16.700 16.300 19 12 19S4 16.700 1.500 12zm10.500 4.300a4.300 4.300 0 1 0 0-8.600 4.300 4.300 0 0 0 0 8.600z" fill-rule="evenodd"/><circle cx="12" cy="12" r="2.200"/></svg><span>Góc nhìn</span></button><button id="bMic" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="8.6" y="2.500" width="6.800" height="12" rx="3.400"/><path d="M5.200 11.500a6.800 6.800 0 0 0 13.600 0M12 18.300V22M8.500 22h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Mở mic</span></button><button id="bMan"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toàn màn hình</span></button><button id="bAm"><svg viewBox="0 0 24 24"><path d="M2.500 9v6h4.200l5.300 4.500v-15L6.700 9z"/><path d="M15 8.500c2 2 2 5 0 7M17.800 5.700c3.600 3.600 3.600 9 0 12.600" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>Tắt tiếng</span></button></div></div></div>
  <div id="trum" hidden>Cua Chúa<div><i></i></div></div>
  <div id="toast"></div>
  <div id="keo" hidden><span></span><div style="position:relative"><b>◀</b><div class="rong"></div><b>▶</b></div></div>
